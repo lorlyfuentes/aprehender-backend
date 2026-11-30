@@ -7,6 +7,7 @@ const Usuario = require("../models/Usuario");
 const verificarToken = require("../middlewares/verificarToken");
 const soloFamilia = require("../middlewares/soloFamilia");
 const soloAdmin = require("../middlewares/soloAdmin");
+const soloDocenteOTerapeuta = require("../middlewares/soloDocenteOTerapeuta");
 const { encriptar, desencriptar, hashDocumento } = require("../utils/encriptacion");
 
 const VERSION_AUTORIZACION = "v1-2026-11";
@@ -152,6 +153,29 @@ router.get("/sin-asignar", verificarToken, soloAdmin, async (req, res) => {
     res.status(200).json({ ninos: ninosLegibles });
   } catch (error) {
     res.status(500).json({ mensaje: "Error al listar los niños sin asignar" });
+  }
+});
+
+router.get("/asignados", verificarToken, soloDocenteOTerapeuta, async (req, res) => {
+  try {
+    const filtro = req.usuario.rol === "docente"
+      ? { docente: req.usuario.id }
+      : { terapeuta: req.usuario.id };
+
+    const ninos = await Nino.find(filtro).sort({ createdAt: 1 });
+
+    const lista = ninos.map((nino) => ({
+      id: nino._id,
+      nombres: desencriptar(nino.nombres),
+      apellidos: desencriptar(nino.apellidos),
+      fechaNacimiento: desencriptar(nino.fechaNacimiento),
+      grado: nino.grado,
+      colegio: nino.colegio,
+    }));
+
+    res.status(200).json({ ninos: lista });
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al obtener los niños asignados" });
   }
 });
 
