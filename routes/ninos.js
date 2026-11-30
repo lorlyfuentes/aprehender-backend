@@ -4,6 +4,7 @@ const { body, param, validationResult } = require("express-validator");
 const Nino = require("../models/Nino");
 const Acudiente = require("../models/Acudiente");
 const Usuario = require("../models/Usuario");
+const RegistroAcceso = require("../models/RegistroAcceso");
 const verificarToken = require("../middlewares/verificarToken");
 const soloFamilia = require("../middlewares/soloFamilia");
 const soloAdmin = require("../middlewares/soloAdmin");
@@ -163,6 +164,15 @@ router.get("/asignados", verificarToken, soloDocenteOTerapeuta, async (req, res)
       : { terapeuta: req.usuario.id };
 
     const ninos = await Nino.find(filtro).sort({ createdAt: 1 });
+
+    await RegistroAcceso.insertMany(
+      ninos.map((nino) => ({
+        usuario: req.usuario.id,
+        rol: req.usuario.rol,
+        nino: nino._id,
+        accion: "ver_asignados",
+      }))
+    );
 
     const lista = ninos.map((nino) => ({
       id: nino._id,
