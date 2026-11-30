@@ -141,6 +141,15 @@ router.get("/sin-asignar", verificarToken, soloAdmin, async (req, res) => {
       $or: [{ docente: null }, { terapeuta: null }],
     }).sort({ createdAt: 1 });
 
+    await RegistroAcceso.insertMany(
+      ninos.map((nino) => ({
+        usuario: req.usuario.id,
+        rol: req.usuario.rol,
+        nino: nino._id,
+        accion: "ver_sin_asignar",
+      }))
+    );
+
     const ninosLegibles = ninos.map((nino) => ({
       id: nino._id,
       nombres: desencriptar(nino.nombres),
