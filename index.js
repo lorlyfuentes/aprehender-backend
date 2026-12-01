@@ -8,6 +8,7 @@ const ejerciciosRoutes = require('./routes/ejercicios');
 const acudientesRoutes = require('./routes/acudientes');
 const ninosRoutes = require('./routes/ninos');
 const planesRoutes = require('./routes/planes');
+const sesionesRoutes = require('./routes/sesiones');
 
 const app = express();
 app.use(helmet());
@@ -18,6 +19,7 @@ app.use('/api/ejercicios', ejerciciosRoutes);
 app.use('/api/acudientes', acudientesRoutes);
 app.use('/api/ninos', ninosRoutes);
 app.use('/api/planes', planesRoutes);
+app.use('/api/sesiones', sesionesRoutes);
 
 const PORT = process.env.PORT;
 
