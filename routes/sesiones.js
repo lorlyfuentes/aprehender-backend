@@ -1,11 +1,13 @@
 const express = require("express");
 const router = express.Router();
-const { body, validationResult } = require("express-validator");
+const { body, param, validationResult } = require("express-validator");
 const Sesion = require("../models/Sesion");
 const PlanMejoramiento = require("../models/PlanMejoramiento");
+const Nino = require("../models/Nino");
+const Acudiente = require("../models/Acudiente");
 const verificarToken = require("../middlewares/verificarToken");
 const soloDocenteOTerapeuta = require("../middlewares/soloDocenteOTerapeuta");
-const { encriptar } = require("../utils/encriptacion");
+const { encriptar, desencriptar } = require("../utils/encriptacion");
 
 const MAXIMO_TAREAS_SEMANA = 3;
 
@@ -95,5 +97,62 @@ router.post("/", verificarToken, soloDocenteOTerapeuta, validarSesion, async (re
     res.status(500).json({ mensaje: "Error al registrar la sesión" });
   }
 });
+
+router.get(
+  "/plan/:planId",
+  verificarToken,
+  param("planId").isMongoId().withMessage("El id del plan no es válido"),
+  async (req, res) => {
+    const errores = validationResult(req);
+    if (!errores.isEmpty()) {
+      return res.status(400).json({ errores: errores.array() });
+    }
+
+    try {
+      const plan = await PlanMejoramiento.findById(req.params.planId);
+      if (!plan) {
+        return res.status(404).json({ mensaje: "Plan no encontrado" });
+      }
+
+      let puedeVer = false;
+
+      if (req.usuario.rol === "docente" || req.usuario.rol === "terapeuta") {
+        puedeVer =
+          String(plan.docente) === req.usuario.id || String(plan.terapeuta) === req.usuario.id;
+      } else if (req.usuario.rol === "familia") {
+        const acudiente = await Acudiente.findOne({ usuario: req.usuario.id });
+        const nino = await Nino.findById(plan.nino);
+        puedeVer =
+          acudiente !== null && nino !== null && String(nino.acudiente) === String(acudiente._id);
+      }
+
+      if (!puedeVer) {
+        return res
+          .status(403)
+          .json({ mensaje: "No tienes permiso para ver las sesiones de este plan" });
+      }
+
+      const sesiones = await Sesion.find({ plan: plan._id })
+        .sort({ fecha: -1 })
+        .populate("ejercicios", "titulo")
+        .populate("dirigidaPor", "nombre rol");
+
+      const lista = sesiones.map((sesion) => ({
+        id: sesion._id,
+        fecha: sesion.fecha,
+        tipo: sesion.tipo,
+        dirigidaPor: sesion.dirigidaPor,
+        ejercicios: sesion.ejercicios,
+        resultados: sesion.resultados,
+        observaciones: sesion.observaciones ? desencriptar(sesion.observaciones) : "",
+        tareasCasa: sesion.tareasCasa,
+      }));
+
+      res.status(200).json({ sesiones: lista });
+    } catch (error) {
+      res.status(500).json({ mensaje: "Error al obtener las sesiones" });
+    }
+  }
+);
 
 module.exports = router;
