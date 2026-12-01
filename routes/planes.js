@@ -151,4 +151,75 @@ router.get(
   }
 );
 
+const validarEdicionPlan = [
+  param("id").isMongoId().withMessage("El id del plan no es válido"),
+  body("nivel")
+    .optional()
+    .isIn(["Exploradores", "Aventureros", "Expertos"])
+    .withMessage("El nivel no es válido"),
+  body("objetivos")
+    .optional()
+    .isArray({ min: 1 })
+    .withMessage("Debe tener al menos un objetivo"),
+  body("objetivos.*.habilidad")
+    .isIn(["escucha", "escritura", "lectura"])
+    .withMessage("La habilidad del objetivo no es válida"),
+  body("objetivos.*.descripcion")
+    .trim()
+    .notEmpty()
+    .withMessage("Cada objetivo debe tener una descripción"),
+  body("ejercicios").optional().isArray().withMessage("Los ejercicios deben ser una lista"),
+  body("ejercicios.*").isMongoId().withMessage("El id de un ejercicio no es válido"),
+  body("fechaRevision")
+    .optional()
+    .isISO8601()
+    .withMessage("La fecha de revisión debe tener el formato AAAA-MM-DD"),
+  body("observaciones").optional().trim(),
+  body("estado")
+    .optional()
+    .isIn(["activo", "finalizado"])
+    .withMessage("El estado no es válido"),
+];
+
+router.put("/:id", verificarToken, soloDocenteOTerapeuta, validarEdicionPlan, async (req, res) => {
+  const errores = validationResult(req);
+  if (!errores.isEmpty()) {
+    return res.status(400).json({ errores: errores.array() });
+  }
+
+  try {
+    const plan = await PlanMejoramiento.findById(req.params.id);
+    if (!plan) {
+      return res.status(404).json({ mensaje: "Plan no encontrado" });
+    }
+
+    const esSuPlan =
+      String(plan.docente) === req.usuario.id || String(plan.terapeuta) === req.usuario.id;
+    if (!esSuPlan) {
+      return res
+        .status(403)
+        .json({ mensaje: "Solo el docente o el terapeuta asignado puede editar este plan" });
+    }
+
+    if (plan.estado === "finalizado") {
+      return res.status(400).json({ mensaje: "No se puede editar un plan finalizado" });
+    }
+
+    const { nivel, objetivos, ejercicios, fechaRevision, observaciones, estado } = req.body;
+
+    if (nivel !== undefined) plan.nivel = nivel;
+    if (objetivos !== undefined) plan.objetivos = objetivos;
+    if (ejercicios !== undefined) plan.ejercicios = ejercicios;
+    if (fechaRevision !== undefined) plan.fechaRevision = fechaRevision;
+    if (observaciones !== undefined) plan.observaciones = encriptar(observaciones);
+    if (estado !== undefined) plan.estado = estado;
+
+    await plan.save();
+
+    res.status(200).json({ mensaje: "Plan actualizado correctamente", id: plan._id, estado: plan.estado });
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al actualizar el plan de mejoramiento" });
+  }
+});
+
 module.exports = router;
