@@ -1,11 +1,12 @@
 const express = require("express");
 const router = express.Router();
-const { body, validationResult } = require("express-validator");
+const { body, param, validationResult } = require("express-validator");
 const PlanMejoramiento = require("../models/PlanMejoramiento");
 const Nino = require("../models/Nino");
+const Acudiente = require("../models/Acudiente");
 const verificarToken = require("../middlewares/verificarToken");
 const soloDocenteOTerapeuta = require("../middlewares/soloDocenteOTerapeuta");
-const { encriptar } = require("../utils/encriptacion");
+const { encriptar, desencriptar } = require("../utils/encriptacion");
 
 const validarPlan = [
   body("ninoId").isMongoId().withMessage("El id del niño no es válido"),
@@ -87,5 +88,67 @@ router.post("/", verificarToken, soloDocenteOTerapeuta, validarPlan, async (req,
     res.status(500).json({ mensaje: "Error al crear el plan de mejoramiento" });
   }
 });
+
+router.get(
+  "/nino/:ninoId",
+  verificarToken,
+  param("ninoId").isMongoId().withMessage("El id del niño no es válido"),
+  async (req, res) => {
+    const errores = validationResult(req);
+    if (!errores.isEmpty()) {
+      return res.status(400).json({ errores: errores.array() });
+    }
+
+    try {
+      const nino = await Nino.findById(req.params.ninoId);
+      if (!nino) {
+        return res.status(404).json({ mensaje: "Niño no encontrado" });
+      }
+
+      let puedeVer = false;
+
+      if (req.usuario.rol === "docente" || req.usuario.rol === "terapeuta") {
+        puedeVer =
+          String(nino.docente) === req.usuario.id || String(nino.terapeuta) === req.usuario.id;
+      } else if (req.usuario.rol === "familia") {
+        const acudiente = await Acudiente.findOne({ usuario: req.usuario.id });
+        puedeVer = acudiente !== null && String(nino.acudiente) === String(acudiente._id);
+      }
+
+      if (!puedeVer) {
+        return res.status(403).json({ mensaje: "No tienes permiso para ver el plan de este niño" });
+      }
+
+      const plan = await PlanMejoramiento.findOne({ nino: nino._id, estado: "activo" }).populate(
+        "ejercicios",
+        "titulo nivel"
+      );
+      if (!plan) {
+        return res.status(404).json({ mensaje: "Este niño no tiene un plan activo" });
+      }
+
+      res.status(200).json({
+        plan: {
+          id: plan._id,
+          nivel: plan.nivel,
+          objetivos: plan.objetivos.map((objetivo) => ({
+            habilidad: objetivo.habilidad,
+            descripcion: objetivo.descripcion,
+          })),
+          ejercicios: plan.ejercicios,
+          fechaInicio: plan.fechaInicio,
+          semanas: plan.semanas,
+          sesionesGuiadas: plan.sesionesGuiadas,
+          sesionesAutonomas: plan.sesionesAutonomas,
+          fechaRevision: plan.fechaRevision,
+          observaciones: plan.observaciones ? desencriptar(plan.observaciones) : "",
+          estado: plan.estado,
+        },
+      });
+    } catch (error) {
+      res.status(500).json({ mensaje: "Error al obtener el plan de mejoramiento" });
+    }
+  }
+);
 
 module.exports = router;
