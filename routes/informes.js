@@ -1,0 +1,160 @@
+const express = require("express");
+const router = express.Router();
+const { body, param, validationResult } = require("express-validator");
+const Informe = require("../models/Informe");
+const PlanMejoramiento = require("../models/PlanMejoramiento");
+const Nino = require("../models/Nino");
+const Acudiente = require("../models/Acudiente");
+const verificarToken = require("../middlewares/verificarToken");
+const soloDocenteOTerapeuta = require("../middlewares/soloDocenteOTerapeuta");
+const { encriptar, desencriptar } = require("../utils/encriptacion");
+
+const NIVELES = ["Exploradores", "Aventureros", "Expertos"];
+
+const validarInforme = [
+  body("planId").isMongoId().withMessage("El id del plan no es válido"),
+  body("tipo").isIn(["seguimiento", "final"]).withMessage("El tipo de informe no es válido"),
+  body("periodoInicio")
+    .isISO8601()
+    .withMessage("La fecha de inicio debe tener el formato AAAA-MM-DD"),
+  body("periodoFin")
+    .isISO8601()
+    .withMessage("La fecha de fin debe tener el formato AAAA-MM-DD")
+    .custom((valor, { req }) => new Date(valor) >= new Date(req.body.periodoInicio))
+    .withMessage("La fecha de fin no puede ser antes de la fecha de inicio"),
+  body("avanceObjetivos")
+    .isArray({ min: 1 })
+    .withMessage("Debe tener el avance de al menos un objetivo"),
+  body("avanceObjetivos.*.descripcion")
+    .trim()
+    .notEmpty()
+    .withMessage("Cada objetivo debe tener una descripción"),
+  body("avanceObjetivos.*.avance")
+    .isIn(["logrado", "en_proceso", "sin_avance"])
+    .withMessage("El avance del objetivo no es válido"),
+  body("avanceObjetivos.*.comentario").optional().trim(),
+  body("queMejoro").trim().notEmpty().withMessage("Escribe qué mejoró"),
+  body("queFalta").trim().notEmpty().withMessage("Escribe qué falta"),
+  body("ajustes").optional().trim(),
+  body("recomendacionSiguienteNivel")
+    .custom((valor, { req }) => req.body.tipo !== "final" || NIVELES.includes(valor))
+    .withMessage("El informe final debe tener la recomendación de nivel"),
+];
+
+router.post("/", verificarToken, soloDocenteOTerapeuta, validarInforme, async (req, res) => {
+  const errores = validationResult(req);
+  if (!errores.isEmpty()) {
+    return res.status(400).json({ errores: errores.array() });
+  }
+
+  try {
+    const {
+      planId,
+      tipo,
+      periodoInicio,
+      periodoFin,
+      avanceObjetivos,
+      queMejoro,
+      queFalta,
+      ajustes,
+      recomendacionSiguienteNivel,
+    } = req.body;
+
+    const plan = await PlanMejoramiento.findById(planId);
+    if (!plan) {
+      return res.status(404).json({ mensaje: "Plan no encontrado" });
+    }
+
+    const esSuPlan =
+      String(plan.docente) === req.usuario.id || String(plan.terapeuta) === req.usuario.id;
+    if (!esSuPlan) {
+      return res
+        .status(403)
+        .json({ mensaje: "Solo el docente o el terapeuta asignado puede hacer informes de este plan" });
+    }
+
+    const nuevoInforme = new Informe({
+      plan: plan._id,
+      nino: plan.nino,
+      elaboradoPor: req.usuario.id,
+      tipo,
+      periodoInicio,
+      periodoFin,
+      avanceObjetivos,
+      queMejoro: encriptar(queMejoro),
+      queFalta: encriptar(queFalta),
+      ajustes: ajustes ? encriptar(ajustes) : undefined,
+      recomendacionSiguienteNivel: tipo === "final" ? recomendacionSiguienteNivel : undefined,
+    });
+
+    await nuevoInforme.save();
+
+    res.status(201).json({ mensaje: "Informe guardado correctamente", id: nuevoInforme._id });
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al guardar el informe" });
+  }
+});
+
+router.get(
+  "/plan/:planId",
+  verificarToken,
+  param("planId").isMongoId().withMessage("El id del plan no es válido"),
+  async (req, res) => {
+    const errores = validationResult(req);
+    if (!errores.isEmpty()) {
+      return res.status(400).json({ errores: errores.array() });
+    }
+
+    try {
+      const plan = await PlanMejoramiento.findById(req.params.planId);
+      if (!plan) {
+        return res.status(404).json({ mensaje: "Plan no encontrado" });
+      }
+
+      let puedeVer = false;
+
+      if (req.usuario.rol === "docente" || req.usuario.rol === "terapeuta") {
+        puedeVer =
+          String(plan.docente) === req.usuario.id || String(plan.terapeuta) === req.usuario.id;
+      } else if (req.usuario.rol === "familia") {
+        const acudiente = await Acudiente.findOne({ usuario: req.usuario.id });
+        const nino = await Nino.findById(plan.nino);
+        puedeVer =
+          acudiente !== null && nino !== null && String(nino.acudiente) === String(acudiente._id);
+      }
+
+      if (!puedeVer) {
+        return res
+          .status(403)
+          .json({ mensaje: "No tienes permiso para ver los informes de este plan" });
+      }
+
+      const informes = await Informe.find({ plan: plan._id })
+        .sort({ periodoFin: -1 })
+        .populate("elaboradoPor", "nombre rol");
+
+      const lista = informes.map((informe) => ({
+        id: informe._id,
+        tipo: informe.tipo,
+        periodoInicio: informe.periodoInicio,
+        periodoFin: informe.periodoFin,
+        elaboradoPor: informe.elaboradoPor,
+        avanceObjetivos: informe.avanceObjetivos.map((objetivo) => ({
+          descripcion: objetivo.descripcion,
+          avance: objetivo.avance,
+          comentario: objetivo.comentario,
+        })),
+        queMejoro: desencriptar(informe.queMejoro),
+        queFalta: desencriptar(informe.queFalta),
+        ajustes: informe.ajustes ? desencriptar(informe.ajustes) : "",
+        recomendacionSiguienteNivel: informe.recomendacionSiguienteNivel,
+      }));
+
+      res.status(200).json({ informes: lista });
+    } catch (error) {
+      res.status(500).json({ mensaje: "Error al obtener los informes" });
+    }
+  }
+);
+
+module.exports = router;
