@@ -1,9 +1,11 @@
 const express = require("express");
 const router = express.Router();
-const { body, validationResult } = require("express-validator");
+const { body, param, validationResult } = require("express-validator");
 const Pago = require("../models/Pago");
+const Usuario = require("../models/Usuario");
 const verificarToken = require("../middlewares/verificarToken");
 const soloFamilia = require("../middlewares/soloFamilia");
+const soloAdmin = require("../middlewares/soloAdmin");
 
 const PRECIO_PLAN_ACOMPANADO = 320000;
 
@@ -67,5 +69,95 @@ router.post("/", verificarToken, soloFamilia, validarPago, async (req, res) => {
     res.status(500).json({ mensaje: "Error al reportar el pago" });
   }
 });
+
+router.get("/pendientes", verificarToken, soloAdmin, async (req, res) => {
+  try {
+    const pagos = await Pago.find({ estado: "pendiente" })
+      .sort({ createdAt: 1 })
+      .populate("familia", "nombre correo");
+
+    res.status(200).json({ pagos });
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al listar los pagos pendientes" });
+  }
+});
+
+router.put(
+  "/:id/aprobar",
+  verificarToken,
+  soloAdmin,
+  param("id").isMongoId().withMessage("El id del pago no es válido"),
+  async (req, res) => {
+    const errores = validationResult(req);
+    if (!errores.isEmpty()) {
+      return res.status(400).json({ errores: errores.array() });
+    }
+
+    try {
+      const pago = await Pago.findById(req.params.id);
+      if (!pago) {
+        return res.status(404).json({ mensaje: "Pago no encontrado" });
+      }
+
+      if (pago.estado !== "pendiente") {
+        return res.status(400).json({ mensaje: "Este pago ya fue revisado" });
+      }
+
+      const vigencia = new Date();
+      vigencia.setMonth(vigencia.getMonth() + 1);
+
+      pago.estado = "aprobado";
+      pago.revisadoPor = req.usuario.id;
+      pago.fechaRevision = new Date();
+      pago.vigenciaHasta = vigencia;
+      await pago.save();
+
+      await Usuario.findByIdAndUpdate(pago.familia, { estadoPago: "activo" });
+
+      res.status(200).json({
+        mensaje: "Pago aprobado. El plan de la familia quedó activo.",
+        id: pago._id,
+        vigenciaHasta: pago.vigenciaHasta,
+      });
+    } catch (error) {
+      res.status(500).json({ mensaje: "Error al aprobar el pago" });
+    }
+  }
+);
+
+router.put(
+  "/:id/rechazar",
+  verificarToken,
+  soloAdmin,
+  param("id").isMongoId().withMessage("El id del pago no es válido"),
+  body("motivoRechazo").trim().notEmpty().withMessage("Escribe el motivo del rechazo"),
+  async (req, res) => {
+    const errores = validationResult(req);
+    if (!errores.isEmpty()) {
+      return res.status(400).json({ errores: errores.array() });
+    }
+
+    try {
+      const pago = await Pago.findById(req.params.id);
+      if (!pago) {
+        return res.status(404).json({ mensaje: "Pago no encontrado" });
+      }
+
+      if (pago.estado !== "pendiente") {
+        return res.status(400).json({ mensaje: "Este pago ya fue revisado" });
+      }
+
+      pago.estado = "rechazado";
+      pago.revisadoPor = req.usuario.id;
+      pago.fechaRevision = new Date();
+      pago.motivoRechazo = req.body.motivoRechazo;
+      await pago.save();
+
+      res.status(200).json({ mensaje: "Pago rechazado", id: pago._id });
+    } catch (error) {
+      res.status(500).json({ mensaje: "Error al rechazar el pago" });
+    }
+  }
+);
 
 module.exports = router;
