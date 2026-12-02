@@ -1,9 +1,11 @@
 const express = require("express");
 const router = express.Router();
-const { body, validationResult } = require("express-validator");
+const { body, param, validationResult } = require("express-validator");
 const Progreso = require("../models/Progreso");
 const PlanMejoramiento = require("../models/PlanMejoramiento");
 const Sesion = require("../models/Sesion");
+const Nino = require("../models/Nino");
+const Acudiente = require("../models/Acudiente");
 const verificarToken = require("../middlewares/verificarToken");
 const soloDocenteOTerapeuta = require("../middlewares/soloDocenteOTerapeuta");
 
@@ -75,5 +77,65 @@ router.post("/", verificarToken, soloDocenteOTerapeuta, validarProgreso, async (
     res.status(500).json({ mensaje: "Error al registrar el progreso" });
   }
 });
+
+router.get(
+  "/nino/:ninoId/resumen",
+  verificarToken,
+  param("ninoId").isMongoId().withMessage("El id del niño no es válido"),
+  async (req, res) => {
+    const errores = validationResult(req);
+    if (!errores.isEmpty()) {
+      return res.status(400).json({ errores: errores.array() });
+    }
+
+    try {
+      const nino = await Nino.findById(req.params.ninoId);
+      if (!nino) {
+        return res.status(404).json({ mensaje: "Niño no encontrado" });
+      }
+
+      let puedeVer = false;
+
+      if (req.usuario.rol === "docente" || req.usuario.rol === "terapeuta") {
+        puedeVer =
+          String(nino.docente) === req.usuario.id || String(nino.terapeuta) === req.usuario.id;
+      } else if (req.usuario.rol === "familia") {
+        const acudiente = await Acudiente.findOne({ usuario: req.usuario.id });
+        puedeVer = acudiente !== null && String(nino.acudiente) === String(acudiente._id);
+      }
+
+      if (!puedeVer) {
+        return res
+          .status(403)
+          .json({ mensaje: "No tienes permiso para ver el progreso de este niño" });
+      }
+
+      const resumen = await Progreso.aggregate([
+        { $match: { nino: nino._id } },
+        {
+          $group: {
+            _id: "$tipoError",
+            intentos: { $sum: "$intentos" },
+            errores: { $sum: "$errores" },
+            registros: { $sum: 1 },
+          },
+        },
+        { $sort: { errores: -1 } },
+      ]);
+
+      const lista = resumen.map((grupo) => ({
+        tipoError: grupo._id,
+        intentos: grupo.intentos,
+        errores: grupo.errores,
+        registros: grupo.registros,
+        porcentajeError: Math.round((grupo.errores / grupo.intentos) * 100),
+      }));
+
+      res.status(200).json({ resumen: lista });
+    } catch (error) {
+      res.status(500).json({ mensaje: "Error al obtener el resumen del progreso" });
+    }
+  }
+);
 
 module.exports = router;
