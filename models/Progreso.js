@@ -17,6 +17,7 @@ const progresoSchema = new mongoose.Schema(
     nino: { type: mongoose.Schema.Types.ObjectId, ref: "Nino", required: true },
     plan: { type: mongoose.Schema.Types.ObjectId, ref: "PlanMejoramiento", required: true },
     sesion: { type: mongoose.Schema.Types.ObjectId, ref: "Sesion" },
+    juego: { type: mongoose.Schema.Types.ObjectId, ref: "Juego" },
     registradoPor: { type: mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true },
     fecha: { type: Date, required: true },
     tipoError: { type: String, required: true, enum: TIPOS_ERROR },
