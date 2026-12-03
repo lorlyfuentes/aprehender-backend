@@ -12,6 +12,7 @@ const sesionesRoutes = require('./routes/sesiones');
 const progresoRoutes = require('./routes/progreso');
 const pagosRoutes = require('./routes/pagos');
 const informesRoutes = require('./routes/informes');
+const juegosRoutes = require('./routes/juegos');
 
 const app = express();
 app.use(helmet());
@@ -26,6 +27,7 @@ app.use('/api/sesiones', sesionesRoutes);
 app.use('/api/progreso', progresoRoutes);
 app.use('/api/pagos', pagosRoutes);
 app.use('/api/informes', informesRoutes);
+app.use('/api/juegos', juegosRoutes);
 
 const PORT = process.env.PORT;
 
