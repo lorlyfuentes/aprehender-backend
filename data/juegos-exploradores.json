@@ -1,0 +1,1529 @@
+[
+  {
+    "nivel": "Exploradores",
+    "semana": 1,
+    "sesion": 2,
+    "habilidad": "escucha",
+    "foco": "b y d",
+    "titulo": "¿Con qué sonido empieza?",
+    "descripcion": "Escucha la palabra y elige b o d.",
+    "mecanica": "sonido",
+    "consigna": "Escucha la palabra. ¿Con qué sonido empieza?",
+    "tipoError": "confunde_b_d",
+    "rondas": [
+      {
+        "audio": "barco",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "audio": "dado",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "audio": "bebé",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "audio": "dedo",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "audio": "dulce",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "audio": "boca",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "audio": "dinosaurio",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "audio": "bata",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "audio": "diente",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "audio": "bicicleta",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 1,
+    "sesion": 3,
+    "habilidad": "escucha",
+    "foco": "b y d",
+    "titulo": "Detective de sonidos",
+    "descripcion": "Escucha y elige la palabra que oíste.",
+    "mecanica": "opciones",
+    "consigna": "Escucha. ¿Qué palabra oíste?",
+    "tipoError": "confunde_b_d",
+    "rondas": [
+      {
+        "audio": "daño",
+        "opciones": [
+          "baño",
+          "daño"
+        ],
+        "correcta": "daño"
+      },
+      {
+        "audio": "bebo",
+        "opciones": [
+          "bebo",
+          "debo"
+        ],
+        "correcta": "bebo"
+      },
+      {
+        "audio": "dar",
+        "opciones": [
+          "bar",
+          "dar"
+        ],
+        "correcta": "dar"
+      },
+      {
+        "audio": "beber",
+        "opciones": [
+          "beber",
+          "deber"
+        ],
+        "correcta": "beber"
+      },
+      {
+        "audio": "pata",
+        "opciones": [
+          "pata",
+          "bata"
+        ],
+        "correcta": "pata"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 2,
+    "sesion": 5,
+    "habilidad": "escritura",
+    "foco": "b y d",
+    "titulo": "Escribo la b y la d",
+    "descripcion": "Lee cada palabra del banco y elige su columna.",
+    "mecanica": "opciones",
+    "consigna": "Di la palabra en voz alta. ¿En qué columna va?",
+    "tipoError": "confunde_b_d",
+    "cuaderno": "Ahora escribe las diez palabras en tu cuaderno, en dos columnas: b y d.",
+    "rondas": [
+      {
+        "texto": "barco",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "dado",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "bebé",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "dedo",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "dulce",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "boca",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "dinosaurio",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "bata",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "diente",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "bicicleta",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 2,
+    "sesion": 6,
+    "habilidad": "escritura",
+    "foco": "b y d",
+    "titulo": "Arma la palabra que escuchas",
+    "descripcion": "Escucha y arma la palabra letra por letra.",
+    "mecanica": "armar",
+    "consigna": "Escucha y arma la palabra con las letras.",
+    "tipoError": "confunde_b_d",
+    "cuaderno": "Ahora escribe en tu cuaderno las seis palabras que armaste.",
+    "rondas": [
+      {
+        "audio": "bata",
+        "correcta": "bata",
+        "extra": [
+          "d"
+        ]
+      },
+      {
+        "audio": "dedo",
+        "correcta": "dedo",
+        "extra": [
+          "b"
+        ]
+      },
+      {
+        "audio": "boca",
+        "correcta": "boca",
+        "extra": [
+          "d"
+        ]
+      },
+      {
+        "audio": "diente",
+        "correcta": "diente",
+        "extra": [
+          "b"
+        ]
+      },
+      {
+        "audio": "bebé",
+        "correcta": "bebé",
+        "extra": [
+          "d"
+        ]
+      },
+      {
+        "audio": "dulce",
+        "correcta": "dulce",
+        "extra": [
+          "b"
+        ]
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 3,
+    "sesion": 8,
+    "habilidad": "lectura",
+    "foco": "b y d",
+    "titulo": "Encierra la letra",
+    "descripcion": "Lee y toca las palabras que empiezan con la letra.",
+    "mecanica": "grid",
+    "consigna": "Lee y toca las palabras que empiezan con la letra.",
+    "tipoError": "confunde_b_d",
+    "rondas": [
+      {
+        "letra": "b",
+        "palabras": [
+          "barco",
+          "dado",
+          "bebé",
+          "dedo",
+          "dulce",
+          "boca",
+          "dinosaurio",
+          "bata",
+          "diente",
+          "bicicleta"
+        ],
+        "correctas": [
+          "barco",
+          "bebé",
+          "boca",
+          "bata",
+          "bicicleta"
+        ]
+      },
+      {
+        "letra": "d",
+        "palabras": [
+          "barco",
+          "dado",
+          "bebé",
+          "dedo",
+          "dulce",
+          "boca",
+          "dinosaurio",
+          "bata",
+          "diente",
+          "bicicleta"
+        ],
+        "correctas": [
+          "dado",
+          "dedo",
+          "dulce",
+          "dinosaurio",
+          "diente"
+        ]
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 3,
+    "sesion": 9,
+    "habilidad": "lectura",
+    "foco": "b y d",
+    "titulo": "Leo y marco",
+    "descripcion": "Lee la palabra en voz alta y elige su primera letra.",
+    "mecanica": "opciones",
+    "consigna": "Lee en voz alta. ¿Con qué letra empieza?",
+    "tipoError": "confunde_b_d",
+    "rondas": [
+      {
+        "texto": "boca",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "dado",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "bebé",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "dedo",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "barco",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "dulce",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "bota",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "dama",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      },
+      {
+        "texto": "bola",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "b"
+      },
+      {
+        "texto": "duende",
+        "opciones": [
+          "b",
+          "d"
+        ],
+        "correcta": "d"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 4,
+    "sesion": 11,
+    "habilidad": "integradas",
+    "foco": "b y d",
+    "titulo": "Escribo oraciones al dictado: b y d",
+    "descripcion": "Escucha la oración, repítela y ordena sus palabras.",
+    "mecanica": "ordenar",
+    "consigna": "Escucha y ordena las palabras de la oración.",
+    "tipoError": "otro",
+    "cuaderno": "Ahora escribe las dos oraciones en tu cuaderno y léelas en voz alta. Encierra las b y subraya las d.",
+    "rondas": [
+      {
+        "audio": "El barco es grande.",
+        "correcta": "El barco es grande."
+      },
+      {
+        "audio": "Mi dedo es pequeño.",
+        "correcta": "Mi dedo es pequeño."
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 4,
+    "sesion": 12,
+    "habilidad": "integradas",
+    "foco": "b y d",
+    "titulo": "Mis palabras con b y d",
+    "descripcion": "Escribe en tu cuaderno tus propias palabras.",
+    "mecanica": "cuaderno",
+    "consigna": "Haz este paso en tu cuaderno y toca «Lo hice».",
+    "tipoError": "confunde_b_d",
+    "rondas": [
+      {
+        "texto": "Escribe tres palabras que empiecen con b."
+      },
+      {
+        "texto": "Escribe tres palabras que empiecen con d."
+      },
+      {
+        "texto": "Lee tus seis palabras en voz alta."
+      },
+      {
+        "texto": "Revisa cada b y cada d con la pista visual."
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 5,
+    "sesion": 14,
+    "habilidad": "escucha",
+    "foco": "p, g y q",
+    "titulo": "Detective de sonidos",
+    "descripcion": "Escucha y elige la palabra que oíste.",
+    "mecanica": "opciones",
+    "consigna": "Escucha. ¿Qué palabra oíste?",
+    "tipoError": "confunde_p_g_q",
+    "rondas": [
+      {
+        "audio": "gato",
+        "opciones": [
+          "pato",
+          "gato"
+        ],
+        "correcta": "gato"
+      },
+      {
+        "audio": "pata",
+        "opciones": [
+          "pata",
+          "bata"
+        ],
+        "correcta": "pata"
+      },
+      {
+        "audio": "guiso",
+        "opciones": [
+          "quiso",
+          "guiso"
+        ],
+        "correcta": "guiso"
+      },
+      {
+        "audio": "coma",
+        "opciones": [
+          "coma",
+          "goma"
+        ],
+        "correcta": "coma"
+      },
+      {
+        "audio": "pala",
+        "opciones": [
+          "pala",
+          "gala"
+        ],
+        "correcta": "pala"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 5,
+    "sesion": 15,
+    "habilidad": "escucha",
+    "foco": "p, g y q",
+    "titulo": "¿Con qué sonido empieza?",
+    "descripcion": "Escucha y elige p, g o q.",
+    "mecanica": "sonido",
+    "consigna": "Escucha la palabra. ¿Con qué sonido empieza?",
+    "tipoError": "confunde_p_g_q",
+    "rondas": [
+      {
+        "audio": "perro",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "p"
+      },
+      {
+        "audio": "guitarra",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "g"
+      },
+      {
+        "audio": "queso",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "q"
+      },
+      {
+        "audio": "paloma",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "p"
+      },
+      {
+        "audio": "gafas",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "g"
+      },
+      {
+        "audio": "quieto",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "q"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 6,
+    "sesion": 17,
+    "habilidad": "escritura",
+    "foco": "p, g y q",
+    "titulo": "Practico la p, la g y la q",
+    "descripcion": "Practica cada letra y escribe palabras en tu cuaderno.",
+    "mecanica": "cuaderno",
+    "consigna": "Haz este paso en tu cuaderno y toca «Lo hice».",
+    "tipoError": "confunde_p_g_q",
+    "rondas": [
+      {
+        "texto": "Repasa la p y escríbela en un renglón."
+      },
+      {
+        "texto": "Repasa la g y escríbela en un renglón."
+      },
+      {
+        "texto": "Repasa la q y escríbela en un renglón."
+      },
+      {
+        "texto": "Escribe tres palabras que empiecen con p."
+      },
+      {
+        "texto": "Escribe tres palabras que empiecen con g."
+      },
+      {
+        "texto": "Escribe tres palabras que empiecen con q."
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 6,
+    "sesion": 18,
+    "habilidad": "escritura",
+    "foco": "p, g y q",
+    "titulo": "Clasifico la p, la g y la q",
+    "descripcion": "Lee cada palabra del banco y elige su columna.",
+    "mecanica": "opciones",
+    "consigna": "Di la palabra en voz alta. ¿En qué columna va?",
+    "tipoError": "confunde_p_g_q",
+    "cuaderno": "Ahora escribe las ocho palabras en tu cuaderno, en tres columnas: p, g y q.",
+    "rondas": [
+      {
+        "texto": "puma",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "p"
+      },
+      {
+        "texto": "ganso",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "g"
+      },
+      {
+        "texto": "pez",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "p"
+      },
+      {
+        "texto": "quebrada",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "q"
+      },
+      {
+        "texto": "pañuelo",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "p"
+      },
+      {
+        "texto": "pera",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "p"
+      },
+      {
+        "texto": "quinto",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "q"
+      },
+      {
+        "texto": "guardar",
+        "opciones": [
+          "p",
+          "g",
+          "q"
+        ],
+        "correcta": "g"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 7,
+    "sesion": 20,
+    "habilidad": "lectura",
+    "foco": "p, g y q",
+    "titulo": "Leo oraciones con p, g y q",
+    "descripcion": "Lee la oración y toca las palabras que tienen la letra.",
+    "mecanica": "grid",
+    "consigna": "Lee la oración dos veces. Toca las palabras que tienen la letra.",
+    "tipoError": "confunde_p_g_q",
+    "rondas": [
+      {
+        "texto": "El pato nada en el lago.",
+        "letra": "p",
+        "palabras": [
+          "El",
+          "pato",
+          "nada",
+          "en",
+          "el",
+          "lago"
+        ],
+        "correctas": [
+          "pato"
+        ]
+      },
+      {
+        "texto": "El pato nada en el lago.",
+        "letra": "g",
+        "palabras": [
+          "El",
+          "pato",
+          "nada",
+          "en",
+          "el",
+          "lago"
+        ],
+        "correctas": [
+          "lago"
+        ]
+      },
+      {
+        "texto": "El gato toma leche.",
+        "letra": "g",
+        "palabras": [
+          "El",
+          "gato",
+          "toma",
+          "leche"
+        ],
+        "correctas": [
+          "gato"
+        ]
+      },
+      {
+        "texto": "Me gusta el queso.",
+        "letra": "g",
+        "palabras": [
+          "Me",
+          "gusta",
+          "el",
+          "queso"
+        ],
+        "correctas": [
+          "gusta"
+        ]
+      },
+      {
+        "texto": "Me gusta el queso.",
+        "letra": "q",
+        "palabras": [
+          "Me",
+          "gusta",
+          "el",
+          "queso"
+        ],
+        "correctas": [
+          "queso"
+        ]
+      },
+      {
+        "texto": "La pelota es roja.",
+        "letra": "p",
+        "palabras": [
+          "La",
+          "pelota",
+          "es",
+          "roja"
+        ],
+        "correctas": [
+          "pelota"
+        ]
+      },
+      {
+        "texto": "Toco la guitarra.",
+        "letra": "g",
+        "palabras": [
+          "Toco",
+          "la",
+          "guitarra"
+        ],
+        "correctas": [
+          "guitarra"
+        ]
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 7,
+    "sesion": 21,
+    "habilidad": "lectura",
+    "foco": "p, g y q",
+    "titulo": "Busco la p, la g y la q",
+    "descripcion": "Lee la palabra y elige la letra que tiene, o ninguna.",
+    "mecanica": "opciones",
+    "consigna": "Lee en voz alta. ¿Tiene p, g, q o ninguna?",
+    "tipoError": "confunde_p_g_q",
+    "cuaderno": "Escribe en tu cuaderno la palabra que no tiene ninguna de las tres letras.",
+    "rondas": [
+      {
+        "texto": "pato",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "p"
+      },
+      {
+        "texto": "pelota",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "p"
+      },
+      {
+        "texto": "sopa",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "p"
+      },
+      {
+        "texto": "gato",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "g"
+      },
+      {
+        "texto": "gusano",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "g"
+      },
+      {
+        "texto": "lago",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "g"
+      },
+      {
+        "texto": "queso",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "q"
+      },
+      {
+        "texto": "quince",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "q"
+      },
+      {
+        "texto": "raqueta",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "q"
+      },
+      {
+        "texto": "sol",
+        "opciones": [
+          "p",
+          "g",
+          "q",
+          "ninguna"
+        ],
+        "correcta": "ninguna"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 8,
+    "sesion": 23,
+    "habilidad": "integradas",
+    "foco": "p, g y q",
+    "titulo": "El detective de palabras",
+    "descripcion": "Lee la oración y elige la palabra correcta.",
+    "mecanica": "opciones",
+    "consigna": "Completa la oración misteriosa.",
+    "tipoError": "confunde_p_g_q",
+    "cuaderno": "Escribe en tu cuaderno las cuatro palabras que elegiste.",
+    "rondas": [
+      {
+        "texto": "El ___ nada feliz en la laguna azul.",
+        "audio": "El palabra secreta nada feliz en la laguna azul.",
+        "opciones": [
+          "pato",
+          "gato"
+        ],
+        "correcta": "pato"
+      },
+      {
+        "texto": "El constructor usa una ___ muy grande para recoger arena.",
+        "audio": "El constructor usa una palabra secreta muy grande para recoger arena.",
+        "opciones": [
+          "pala",
+          "bala"
+        ],
+        "correcta": "pala"
+      },
+      {
+        "texto": "El ___ come ratones.",
+        "audio": "El palabra secreta come ratones.",
+        "opciones": [
+          "gato",
+          "pato"
+        ],
+        "correcta": "gato"
+      },
+      {
+        "texto": "En el desayuno como pan con ___.",
+        "audio": "En el desayuno como pan con palabra secreta.",
+        "opciones": [
+          "queso",
+          "peso"
+        ],
+        "correcta": "queso"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 8,
+    "sesion": 24,
+    "habilidad": "integradas",
+    "foco": "p, g y q",
+    "titulo": "Escribo oraciones al dictado: p, g y q",
+    "descripcion": "Escucha la oración, repítela y ordena sus palabras.",
+    "mecanica": "ordenar",
+    "consigna": "Escucha y ordena las palabras de la oración.",
+    "tipoError": "otro",
+    "cuaderno": "Ahora escribe las dos oraciones en tu cuaderno y léelas. Encierra las p, subraya las g y pon una estrella sobre las q.",
+    "rondas": [
+      {
+        "audio": "El pato come pan.",
+        "correcta": "El pato come pan."
+      },
+      {
+        "audio": "Me gusta el queso.",
+        "correcta": "Me gusta el queso."
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 9,
+    "sesion": 26,
+    "habilidad": "escucha",
+    "foco": "m y n, sílaba inicial",
+    "titulo": "Sílaba inicial",
+    "descripcion": "Escucha la palabra y elige la que empieza igual.",
+    "mecanica": "opciones",
+    "consigna": "Escucha. ¿Cuál palabra empieza igual?",
+    "tipoError": "otro",
+    "rondas": [
+      {
+        "audio": "pato",
+        "opciones": [
+          "pelo",
+          "pala",
+          "pino"
+        ],
+        "correcta": "pala"
+      },
+      {
+        "audio": "mesa",
+        "opciones": [
+          "mano",
+          "meta",
+          "mono"
+        ],
+        "correcta": "meta"
+      },
+      {
+        "audio": "gato",
+        "opciones": [
+          "goma",
+          "gasa",
+          "gota"
+        ],
+        "correcta": "gasa"
+      },
+      {
+        "audio": "casa",
+        "opciones": [
+          "cama",
+          "cuna",
+          "cola"
+        ],
+        "correcta": "cama"
+      },
+      {
+        "audio": "bola",
+        "opciones": [
+          "bata",
+          "bota",
+          "beso"
+        ],
+        "correcta": "bota"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 9,
+    "sesion": 27,
+    "habilidad": "escucha",
+    "foco": "m y n, sílaba inicial",
+    "titulo": "Detective de sonidos",
+    "descripcion": "Escucha y elige la palabra que oíste.",
+    "mecanica": "opciones",
+    "consigna": "Escucha. ¿Qué palabra oíste?",
+    "tipoError": "confunde_m_n",
+    "rondas": [
+      {
+        "audio": "nata",
+        "opciones": [
+          "mata",
+          "nata"
+        ],
+        "correcta": "nata"
+      },
+      {
+        "audio": "mido",
+        "opciones": [
+          "mido",
+          "nido"
+        ],
+        "correcta": "mido"
+      },
+      {
+        "audio": "nudo",
+        "opciones": [
+          "mudo",
+          "nudo"
+        ],
+        "correcta": "nudo"
+      },
+      {
+        "audio": "cama",
+        "opciones": [
+          "cama",
+          "cana"
+        ],
+        "correcta": "cama"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 10,
+    "sesion": 29,
+    "habilidad": "escritura",
+    "foco": "m y n",
+    "titulo": "Escribo la m y la n",
+    "descripcion": "Di la palabra en voz alta y elige m o n.",
+    "mecanica": "opciones",
+    "consigna": "¿Qué letra falta?",
+    "tipoError": "confunde_m_n",
+    "cuaderno": "Ahora escribe las cuatro palabras completas en tu cuaderno.",
+    "rondas": [
+      {
+        "texto": "_ariz",
+        "audio": "nariz",
+        "opciones": [
+          "m",
+          "n"
+        ],
+        "correcta": "n"
+      },
+      {
+        "texto": "to_ate",
+        "audio": "tomate",
+        "opciones": [
+          "m",
+          "n"
+        ],
+        "correcta": "m"
+      },
+      {
+        "texto": "ve_tana",
+        "audio": "ventana",
+        "opciones": [
+          "m",
+          "n"
+        ],
+        "correcta": "n"
+      },
+      {
+        "texto": "ma_zana",
+        "audio": "manzana",
+        "opciones": [
+          "m",
+          "n"
+        ],
+        "correcta": "n"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 10,
+    "sesion": 30,
+    "habilidad": "escritura",
+    "foco": "m y n",
+    "titulo": "Copio palabras con m y n",
+    "descripcion": "Mira la palabra y cópiala con las letras.",
+    "mecanica": "armar",
+    "consigna": "Mira la palabra y cópiala con las letras.",
+    "tipoError": "confunde_m_n",
+    "cuaderno": "Ahora copia dos veces cada palabra en tu cuaderno. Encierra las m de rosado y las n de verde.",
+    "rondas": [
+      {
+        "texto": "mesa",
+        "correcta": "mesa",
+        "extra": [
+          "n"
+        ]
+      },
+      {
+        "texto": "nido",
+        "correcta": "nido",
+        "extra": [
+          "m"
+        ]
+      },
+      {
+        "texto": "camino",
+        "correcta": "camino",
+        "extra": [
+          "n"
+        ]
+      },
+      {
+        "texto": "manzana",
+        "correcta": "manzana",
+        "extra": [
+          "m"
+        ]
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 11,
+    "sesion": 32,
+    "habilidad": "lectura",
+    "foco": "m y n",
+    "titulo": "Leo oraciones con m y n",
+    "descripcion": "Lee la oración y toca las palabras que tienen la letra.",
+    "mecanica": "grid",
+    "consigna": "Lee la oración dos veces. Toca las palabras que tienen la letra.",
+    "tipoError": "confunde_m_n",
+    "rondas": [
+      {
+        "texto": "Mi mamá tiene una mano pequeña.",
+        "letra": "m",
+        "palabras": [
+          "Mi",
+          "mamá",
+          "tiene",
+          "una",
+          "mano",
+          "pequeña"
+        ],
+        "correctas": [
+          "Mi",
+          "mamá",
+          "mano"
+        ]
+      },
+      {
+        "texto": "Mi mamá tiene una mano pequeña.",
+        "letra": "n",
+        "palabras": [
+          "Mi",
+          "mamá",
+          "tiene",
+          "una",
+          "mano",
+          "pequeña"
+        ],
+        "correctas": [
+          "tiene",
+          "una",
+          "mano"
+        ]
+      },
+      {
+        "texto": "La nube está encima de la montaña.",
+        "letra": "m",
+        "palabras": [
+          "La",
+          "nube",
+          "está",
+          "encima",
+          "de",
+          "la",
+          "montaña"
+        ],
+        "correctas": [
+          "encima",
+          "montaña"
+        ]
+      },
+      {
+        "texto": "La nube está encima de la montaña.",
+        "letra": "n",
+        "palabras": [
+          "La",
+          "nube",
+          "está",
+          "encima",
+          "de",
+          "la",
+          "montaña"
+        ],
+        "correctas": [
+          "nube",
+          "encima",
+          "montaña"
+        ]
+      },
+      {
+        "texto": "Manuel come una manzana.",
+        "letra": "m",
+        "palabras": [
+          "Manuel",
+          "come",
+          "una",
+          "manzana"
+        ],
+        "correctas": [
+          "Manuel",
+          "come",
+          "manzana"
+        ]
+      },
+      {
+        "texto": "Manuel come una manzana.",
+        "letra": "n",
+        "palabras": [
+          "Manuel",
+          "come",
+          "una",
+          "manzana"
+        ],
+        "correctas": [
+          "Manuel",
+          "una",
+          "manzana"
+        ]
+      },
+      {
+        "texto": "Nina mira la luna en la noche.",
+        "letra": "m",
+        "palabras": [
+          "Nina",
+          "mira",
+          "la",
+          "luna",
+          "en",
+          "la",
+          "noche"
+        ],
+        "correctas": [
+          "mira"
+        ]
+      },
+      {
+        "texto": "Nina mira la luna en la noche.",
+        "letra": "n",
+        "palabras": [
+          "Nina",
+          "mira",
+          "la",
+          "luna",
+          "en",
+          "la",
+          "noche"
+        ],
+        "correctas": [
+          "Nina",
+          "luna",
+          "en",
+          "noche"
+        ]
+      },
+      {
+        "texto": "Mi mono camina muy lento.",
+        "letra": "m",
+        "palabras": [
+          "Mi",
+          "mono",
+          "camina",
+          "muy",
+          "lento"
+        ],
+        "correctas": [
+          "Mi",
+          "mono",
+          "camina",
+          "muy"
+        ]
+      },
+      {
+        "texto": "Mi mono camina muy lento.",
+        "letra": "n",
+        "palabras": [
+          "Mi",
+          "mono",
+          "camina",
+          "muy",
+          "lento"
+        ],
+        "correctas": [
+          "mono",
+          "camina",
+          "lento"
+        ]
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 11,
+    "sesion": 33,
+    "habilidad": "lectura",
+    "foco": "m y n",
+    "titulo": "El detective de palabras",
+    "descripcion": "Lee la oración y elige la palabra correcta.",
+    "mecanica": "opciones",
+    "consigna": "Completa la oración misteriosa.",
+    "tipoError": "otro",
+    "rondas": [
+      {
+        "texto": "El ___ nada feliz en la laguna azul cuando sale el sol.",
+        "audio": "El palabra secreta nada feliz en la laguna azul cuando sale el sol.",
+        "opciones": [
+          "Pato",
+          "Gato"
+        ],
+        "correcta": "Pato"
+      },
+      {
+        "texto": "La abuela sirve un chocolate caliente en su ___ favorita.",
+        "audio": "La abuela sirve un chocolate caliente en su palabra secreta favorita.",
+        "opciones": [
+          "casa",
+          "taza"
+        ],
+        "correcta": "taza"
+      },
+      {
+        "texto": "El constructor usa una ___ muy grande para recoger arena.",
+        "audio": "El constructor usa una palabra secreta muy grande para recoger arena.",
+        "opciones": [
+          "pala",
+          "bala"
+        ],
+        "correcta": "pala"
+      },
+      {
+        "texto": "Mamá me dio un tierno ___ en la mejilla antes de dormir.",
+        "audio": "Mamá me dio un tierno palabra secreta en la mejilla antes de dormir.",
+        "opciones": [
+          "peso",
+          "beso"
+        ],
+        "correcta": "beso"
+      },
+      {
+        "texto": "La pequeña ___ traviesa corre buscando queso.",
+        "audio": "La pequeña palabra secreta traviesa corre buscando queso.",
+        "opciones": [
+          "lata",
+          "rata"
+        ],
+        "correcta": "rata"
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 12,
+    "sesion": 35,
+    "habilidad": "integradas",
+    "foco": "repaso del trimestre",
+    "titulo": "Ordena la oración que escuchas",
+    "descripcion": "Escucha la oración y ordena sus palabras.",
+    "mecanica": "ordenar",
+    "consigna": "Escucha y ordena las palabras de la oración.",
+    "tipoError": "otro",
+    "cuaderno": "Ahora escribe las dos oraciones en tu cuaderno y léelas en voz alta.",
+    "rondas": [
+      {
+        "audio": "Mi mamá tiene una mano pequeña.",
+        "correcta": "Mi mamá tiene una mano pequeña."
+      },
+      {
+        "audio": "Nina mira la luna en la noche.",
+        "correcta": "Nina mira la luna en la noche."
+      }
+    ]
+  },
+  {
+    "nivel": "Exploradores",
+    "semana": 12,
+    "sesion": 36,
+    "habilidad": "integradas",
+    "foco": "repaso del trimestre",
+    "titulo": "Lo que aprendí como Explorador",
+    "descripcion": "Escribe, lee y dibuja en tu cuaderno.",
+    "mecanica": "cuaderno",
+    "consigna": "Haz este paso en tu cuaderno y toca «Lo hice».",
+    "tipoError": "otro",
+    "rondas": [
+      {
+        "texto": "Escribe el nombre de la ficha o del juego que más te gustó."
+      },
+      {
+        "texto": "Escribe tres palabras que aprendiste en este trimestre."
+      },
+      {
+        "texto": "Lee tus palabras a un adulto."
+      },
+      {
+        "texto": "Dibuja la palabra que más te gustó."
+      }
+    ]
+  }
+]
