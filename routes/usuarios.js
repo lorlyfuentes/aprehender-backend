@@ -150,6 +150,21 @@ router.get("/pendientes", verificarToken, soloAdmin, async (req, res) => {
   }
 });
 
+router.get("/profesionales", verificarToken, soloAdmin, async (req, res) => {
+  try {
+    const profesionales = await Usuario.find({
+      rol: { $in: ["docente", "terapeuta"] },
+      estadoCuenta: "activa",
+    })
+      .select("nombre rol")
+      .sort({ rol: 1, nombre: 1 });
+
+    res.status(200).json({ profesionales });
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al listar los docentes y terapeutas" });
+  }
+});
+
 router.put("/:id/activar", verificarToken, soloAdmin, async (req, res) => {
   try {
     const usuario = await Usuario.findByIdAndUpdate(
