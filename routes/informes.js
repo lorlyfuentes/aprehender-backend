@@ -210,11 +210,12 @@ router.post(
         return res.status(409).json({ mensaje: "Ya firmaste este informe" });
       }
 
-      const firmoUnProfesional = informe.firmas.some((firma) => firma.rol !== "familia");
-      if (rol === "familia" && !firmoUnProfesional) {
+      const firmoDocente = informe.firmas.some((firma) => firma.rol === "docente");
+      const firmoTerapeuta = informe.firmas.some((firma) => firma.rol === "terapeuta");
+      if (rol === "familia" && !(firmoDocente && firmoTerapeuta)) {
         return res
           .status(409)
-          .json({ mensaje: "El informe todavía no tiene la firma del docente o el terapeuta" });
+          .json({ mensaje: "El informe todavía no tiene las firmas del docente y el terapeuta" });
       }
 
       const usuario = await Usuario.findById(req.usuario.id);
