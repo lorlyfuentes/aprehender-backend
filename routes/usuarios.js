@@ -59,9 +59,7 @@ router.post(
 
       res.status(201).json({ mensaje: "Usuario creado correctamente" });
     } catch (error) {
-      res
-        .status(500)
-        .json({ mensaje: "Error al crear el usuario", error: error.message });
+      res.status(500).json({ mensaje: "Error al crear el usuario" });
     }
   },
 );
@@ -113,9 +111,7 @@ router.post(
 
       res.status(200).json({ mensaje: "Inicio de sesión exitoso", token });
     } catch (error) {
-      res
-        .status(500)
-        .json({ mensaje: "Error al iniciar sesión", error: error.message });
+      res.status(500).json({ mensaje: "Error al iniciar sesión" });
     }
   },
 );
@@ -130,9 +126,7 @@ router.get("/perfil", verificarToken, async (req, res) => {
 
     res.status(200).json({ usuario });
   } catch (error) {
-    res
-      .status(500)
-      .json({ mensaje: "Error al obtener el perfil", error: error.message });
+    res.status(500).json({ mensaje: "Error al obtener el perfil" });
   }
 });
 
@@ -144,9 +138,7 @@ router.get("/pendientes", verificarToken, soloAdmin, async (req, res) => {
 
     res.status(200).json({ usuarios });
   } catch (error) {
-    res
-      .status(500)
-      .json({ mensaje: "Error al listar las cuentas pendientes", error: error.message });
+    res.status(500).json({ mensaje: "Error al listar las cuentas pendientes" });
   }
 });
 
@@ -179,9 +171,7 @@ router.put("/:id/activar", verificarToken, soloAdmin, async (req, res) => {
 
     res.status(200).json({ mensaje: "Cuenta activada correctamente", usuario });
   } catch (error) {
-    res
-      .status(500)
-      .json({ mensaje: "Error al activar la cuenta", error: error.message });
+    res.status(500).json({ mensaje: "Error al activar la cuenta" });
   }
 });
 
