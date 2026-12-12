@@ -22,7 +22,7 @@ router.post(
   "/registro",
   [
     body("nombre").notEmpty().withMessage("El nombre es obligatorio"),
-    body("correo").isEmail().withMessage("El correo no es válido"),
+    body("correo").trim().toLowerCase().isEmail().withMessage("El correo no es válido"),
     body("contrasena")
       .isLength({ min: 8 })
       .withMessage("La contraseña debe tener mínimo 8 caracteres"),
@@ -70,7 +70,7 @@ router.post(
   "/login",
   limiteLogin,
   [
-    body("correo").isEmail().withMessage("El correo no es válido"),
+    body("correo").trim().toLowerCase().isEmail().withMessage("El correo no es válido"),
     body("contrasena").notEmpty().withMessage("La contraseña es obligatoria"),
   ],
   async (req, res) => {
