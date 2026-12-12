@@ -65,9 +65,7 @@ router.post(
         ejercicio: nuevoEjercicio,
       });
     } catch (error) {
-      res
-        .status(500)
-        .json({ mensaje: "Error al crear el ejercicio", error: error.message });
+      res.status(500).json({ mensaje: "Error al crear el ejercicio" });
     }
   },
 );
@@ -87,12 +85,7 @@ router.get("/", verificarToken, async (req, res) => {
 
     res.status(200).json({ ejercicios });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        mensaje: "Error al listar los ejercicios",
-        error: error.message,
-      });
+    res.status(500).json({ mensaje: "Error al listar los ejercicios" });
   }
 });
 
@@ -117,9 +110,7 @@ router.get("/:id", verificarToken, async (req, res) => {
 
     res.status(200).json({ ejercicio });
   } catch (error) {
-    res
-      .status(500)
-      .json({ mensaje: "Error al obtener el ejercicio", error: error.message });
+    res.status(500).json({ mensaje: "Error al obtener el ejercicio" });
   }
 });
 
@@ -167,12 +158,7 @@ router.put(
         .status(200)
         .json({ mensaje: "Ejercicio actualizado correctamente", ejercicio });
     } catch (error) {
-      res
-        .status(500)
-        .json({
-          mensaje: "Error al actualizar el ejercicio",
-          error: error.message,
-        });
+      res.status(500).json({ mensaje: "Error al actualizar el ejercicio" });
     }
   },
 );
@@ -187,9 +173,7 @@ router.delete("/:id", verificarToken, soloDocente, async (req, res) => {
 
     res.status(200).json({ mensaje: "Ejercicio eliminado correctamente" });
   } catch (error) {
-    res
-      .status(500)
-      .json({ mensaje: "Error al eliminar el ejercicio", error: error.message });
+    res.status(500).json({ mensaje: "Error al eliminar el ejercicio" });
   }
 });
 

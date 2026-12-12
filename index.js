@@ -1,4 +1,13 @@
 require('dotenv').config();
+
+const variablesObligatorias = ['MONGO_URI', 'JWT_SECRET', 'CLAVE_ENCRIPTACION', 'FRONTEND_URL'];
+const faltantes = variablesObligatorias.filter((nombre) => !process.env[nombre]);
+
+if (faltantes.length > 0) {
+  console.error('Faltan variables de entorno:', faltantes.join(', '));
+  process.exit(1);
+}
+
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -29,7 +38,23 @@ app.use('/api/pagos', pagosRoutes);
 app.use('/api/informes', informesRoutes);
 app.use('/api/juegos', juegosRoutes);
 
-const PORT = process.env.PORT;
+app.use((req, res) => {
+  res.status(404).json({ mensaje: 'Ruta no encontrada' });
+});
+
+app.use((error, req, res, next) => {
+  console.error(error.stack);
+  const estado = error.status || 500;
+  const respuesta = {
+    mensaje: estado === 500 ? 'Error interno del servidor' : 'La solicitud no es válida',
+  };
+  if (process.env.NODE_ENV !== 'production') {
+    respuesta.detalle = error.message;
+  }
+  res.status(estado).json(respuesta);
+});
+
+const PORT = process.env.PORT || 3000;
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
