@@ -979,7 +979,7 @@
     "rondas": [
       {
         "texto": "El ___ nada feliz en la laguna azul.",
-        "audio": "El palabra secreta nada feliz en la laguna azul.",
+        "audio": "La palabra secreta nada feliz en la laguna azul.",
         "opciones": [
           "pato",
           "gato"
@@ -997,7 +997,7 @@
       },
       {
         "texto": "El ___ come ratones.",
-        "audio": "El palabra secreta come ratones.",
+        "audio": "La palabra secreta come ratones.",
         "opciones": [
           "gato",
           "pato"
@@ -1432,7 +1432,7 @@
     "rondas": [
       {
         "texto": "El ___ nada feliz en la laguna azul cuando sale el sol.",
-        "audio": "El palabra secreta nada feliz en la laguna azul cuando sale el sol.",
+        "audio": "La palabra secreta nada feliz en la laguna azul cuando sale el sol.",
         "opciones": [
           "Pato",
           "Gato"
@@ -1459,7 +1459,7 @@
       },
       {
         "texto": "Mamá me dio un tierno ___ en la mejilla antes de dormir.",
-        "audio": "Mamá me dio un tierno palabra secreta en la mejilla antes de dormir.",
+        "audio": "Mamá me dio una tierna palabra secreta en la mejilla antes de dormir.",
         "opciones": [
           "peso",
           "beso"
