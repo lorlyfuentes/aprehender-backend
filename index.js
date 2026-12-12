@@ -38,6 +38,22 @@ app.use('/api/pagos', pagosRoutes);
 app.use('/api/informes', informesRoutes);
 app.use('/api/juegos', juegosRoutes);
 
+app.use((req, res) => {
+  res.status(404).json({ mensaje: 'Ruta no encontrada' });
+});
+
+app.use((error, req, res, next) => {
+  console.error(error.stack);
+  const estado = error.status || 500;
+  const respuesta = {
+    mensaje: estado === 500 ? 'Error interno del servidor' : 'La solicitud no es válida',
+  };
+  if (process.env.NODE_ENV !== 'production') {
+    respuesta.detalle = error.message;
+  }
+  res.status(estado).json(respuesta);
+});
+
 const PORT = process.env.PORT || 3000;
 
 mongoose.connect(process.env.MONGO_URI)
