@@ -1,4 +1,13 @@
 require('dotenv').config();
+
+const variablesObligatorias = ['MONGO_URI', 'JWT_SECRET', 'CLAVE_ENCRIPTACION', 'FRONTEND_URL'];
+const faltantes = variablesObligatorias.filter((nombre) => !process.env[nombre]);
+
+if (faltantes.length > 0) {
+  console.error('Faltan variables de entorno:', faltantes.join(', '));
+  process.exit(1);
+}
+
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -29,7 +38,7 @@ app.use('/api/pagos', pagosRoutes);
 app.use('/api/informes', informesRoutes);
 app.use('/api/juegos', juegosRoutes);
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
