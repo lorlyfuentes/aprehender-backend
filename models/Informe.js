@@ -6,6 +6,16 @@ const avanceObjetivoSchema = new mongoose.Schema({
   comentario: { type: String },
 });
 
+const firmaSchema = new mongoose.Schema(
+  {
+    usuario: { type: mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true },
+    nombre: { type: String, required: true },
+    rol: { type: String, required: true, enum: ["docente", "terapeuta", "familia"] },
+    fecha: { type: Date, required: true },
+  },
+  { _id: false }
+);
+
 const informeSchema = new mongoose.Schema(
   {
     plan: { type: mongoose.Schema.Types.ObjectId, ref: "PlanMejoramiento", required: true },
@@ -22,6 +32,7 @@ const informeSchema = new mongoose.Schema(
       type: String,
       enum: ["Exploradores", "Aventureros", "Expertos"],
     },
+    firmas: { type: [firmaSchema], default: [] },
   },
   { timestamps: true }
 );
