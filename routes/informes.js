@@ -20,6 +20,25 @@ const listarFirmas = (informe) =>
     fecha: firma.fecha,
   }));
 
+const formatearInforme = (informe) => ({
+  id: informe._id,
+  planId: informe.plan,
+  tipo: informe.tipo,
+  periodoInicio: informe.periodoInicio,
+  periodoFin: informe.periodoFin,
+  elaboradoPor: informe.elaboradoPor,
+  avanceObjetivos: informe.avanceObjetivos.map((objetivo) => ({
+    descripcion: objetivo.descripcion,
+    avance: objetivo.avance,
+    comentario: objetivo.comentario,
+  })),
+  queMejoro: desencriptar(informe.queMejoro),
+  queFalta: desencriptar(informe.queFalta),
+  ajustes: informe.ajustes ? desencriptar(informe.ajustes) : "",
+  recomendacionSiguienteNivel: informe.recomendacionSiguienteNivel,
+  firmas: listarFirmas(informe),
+});
+
 const validarInforme = [
   body("planId").isMongoId().withMessage("El id del plan no es válido"),
   body("tipo").isIn(["seguimiento", "final"]).withMessage("El tipo de informe no es válido"),
@@ -142,25 +161,62 @@ router.get(
         .sort({ periodoFin: -1 })
         .populate("elaboradoPor", "nombre rol");
 
-      const lista = informes.map((informe) => ({
-        id: informe._id,
-        tipo: informe.tipo,
-        periodoInicio: informe.periodoInicio,
-        periodoFin: informe.periodoFin,
-        elaboradoPor: informe.elaboradoPor,
-        avanceObjetivos: informe.avanceObjetivos.map((objetivo) => ({
-          descripcion: objetivo.descripcion,
-          avance: objetivo.avance,
-          comentario: objetivo.comentario,
-        })),
-        queMejoro: desencriptar(informe.queMejoro),
-        queFalta: desencriptar(informe.queFalta),
-        ajustes: informe.ajustes ? desencriptar(informe.ajustes) : "",
-        recomendacionSiguienteNivel: informe.recomendacionSiguienteNivel,
-        firmas: listarFirmas(informe),
-      }));
+      const lista = informes.map(formatearInforme);
 
       res.status(200).json({ informes: lista });
+    } catch (error) {
+      res.status(500).json({ mensaje: "Error al obtener los informes" });
+    }
+  }
+);
+
+router.get(
+  "/nino/:ninoId",
+  verificarToken,
+  param("ninoId").isMongoId().withMessage("El id del niño no es válido"),
+  async (req, res) => {
+    const errores = validationResult(req);
+    if (!errores.isEmpty()) {
+      return res.status(400).json({ errores: errores.array() });
+    }
+
+    try {
+      const nino = await Nino.findById(req.params.ninoId);
+      if (!nino) {
+        return res.status(404).json({ mensaje: "Niño no encontrado" });
+      }
+
+      let puedeVer = false;
+
+      if (req.usuario.rol === "docente" || req.usuario.rol === "terapeuta") {
+        const estaAsignado =
+          String(nino.docente) === req.usuario.id || String(nino.terapeuta) === req.usuario.id;
+
+        if (estaAsignado) {
+          puedeVer = true;
+        } else {
+          const tuvoPlan = await PlanMejoramiento.exists({
+            nino: nino._id,
+            $or: [{ docente: req.usuario.id }, { terapeuta: req.usuario.id }],
+          });
+          puedeVer = tuvoPlan !== null;
+        }
+      } else if (req.usuario.rol === "familia") {
+        const acudiente = await Acudiente.findOne({ usuario: req.usuario.id });
+        puedeVer = acudiente !== null && String(nino.acudiente) === String(acudiente._id);
+      }
+
+      if (!puedeVer) {
+        return res
+          .status(403)
+          .json({ mensaje: "No tienes permiso para ver los informes de este niño" });
+      }
+
+      const informes = await Informe.find({ nino: nino._id })
+        .sort({ periodoFin: -1 })
+        .populate("elaboradoPor", "nombre rol");
+
+      res.status(200).json({ informes: informes.map(formatearInforme) });
     } catch (error) {
       res.status(500).json({ mensaje: "Error al obtener los informes" });
     }
